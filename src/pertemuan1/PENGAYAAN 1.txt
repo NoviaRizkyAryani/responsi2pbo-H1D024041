@@ -1,0 +1,49 @@
+PENGAYAAN 1 : 
+[Pertanyaan Refleksi] 
+Setelah menyelesaikan kode, jawab pertanyaan berikut: 
+1. Jelaskan perbedaan antara fungsi (function) dan prosedur (procedure) dalam pemrograman 
+berorientasi objek. 
+2. Mengapa penting menggunakan konstanta (final variables) dalam suatu kelas? Apa 
+keuntungannya? 
+3. Apa yang terjadi jika kita mencoba mengubah nilai suatu konstanta setelah objek dibuat? Berikan 
+contoh. 
+4. Bagaimana cara mendefinisikan konstanta dalam bahasa Java? 
+
+JAWABAN : 
+1. Dalam pemrograman berorientasi objek, function dan procedure sebenarnya sama-sama termasuk 
+ke dalam method, tetapi fungsinya berbeda. Function itu digunakan kalau kita butuh sebuah nilai 
+balikan, misalnya hasil perhitungan atau pengolahan data. Jadi ketika function dipanggil, dia akan 
+mengembalikan nilai tertentu. Contohnya dalam class Pengguna yaitu  
+Menghitung BMI : public double hitungBMI() { 
+double tinggiMeter = this.tinggiBadan / 100.0; 
+double bmi = this.beratBadan / (tinggiMeter * tinggiMeter); 
+return bmi; } 
+Menghitung Kalori : public double hitungKalori() { 
+double kalori = this.beratBadan * FAKTOR_AKTIVITAS * 10.0; 
+return kalori; } 
+Sementara itu, procedure biasanya digunakan hanya untuk melakukan suatu aksi tanpa 
+mengembalikan nilai, misalnya menampilkan informasi atau mengubah data. Biasanya procedure 
+ditandai dengan keyword void. Contohnya dalam class Pengguna yaitu :  
+public void tampilKategori() dan public void tampilInfo() 
+
+2. Penggunaan konstanta (final variables) dalam sebuah kelas juga sangat penting karena nilai yang 
+sudah ditetapkan sebagai final tidak bisa diubah-ubah lagi. Ini membantu menjaga keamanan data 
+dan mencegah perubahan yang tidak sengaja, apalagi kalau nilai tersebut memang harus tetap, 
+seperti faktor perhitungan, batas maksimum, atau angka-angka tetap lainnya. Dengan adanya 
+konstanta, kode jadi lebih jelas karena programmer lain akan langsung tahu mana nilai yang 
+sifatnya tetap dan tidak boleh diganti 
+
+3. Kalau kita mencoba mengubah nilai konstanta di dalam class Pengguna, Java akan langsung kasih 
+error waktu kompilasi. Misalnya di class Pengguna kamu punya konstanta public static final 
+double FAKTOR_AKTIVITAS = 1.2;. Kalau di suatu method kamu coba ganti nilainya, misalnya 
+FAKTOR_AKTIVITAS = 1.5;, maka program langsung tidak mau jalan dan muncul pesan error 
+yang bilang “tidak bisa mengubah nilai final”. Hal itu terjadi karena nilai yang sudah ditandai 
+sebagai konstanta wajib tetap dari awal sampai akhir, jadi Java benar-benar melarang perubahan 
+tersebut 
+
+4. Dalam Java, konstanta didefinisikan dengan menambahkan kata kunci final pada variabel yang 
+ingin dijadikan nilai tetap. Biasanya juga ditambah static kalau nilainya berlaku untuk semua 
+objek dalam kelas tersebut. Penulisan konstanta biasanya menggunakan huruf kapital agar mudah 
+dikenali. Contohnya di dalam class Pengguna yaitu public static final double 
+FAKTOR_AKTIVITAS = 1.2;. Dengan cara seperti itu, Java memastikan bahwa nilai tersebut 
+akan selalu tetap dan tidak boleh diubah lagi selama program berjalan
